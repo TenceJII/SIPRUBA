@@ -21,6 +21,26 @@ Route::get('home', function () {
     return Inertia::render('Home');
 })->middleware(['auth', 'verified'])->name('dashboard');;
 
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->group(function () {
+
+        Route::get('/dashboard', function () {
+            return Inertia::render('Admin/Dashboard');
+        })->name('admin.dashboard');
+
+    });
+
+// Halaman khusus user
+Route::middleware(['auth', 'role:user'])
+    ->group(function () {
+
+        Route::get('/dashboard-user', function () {
+            return Inertia::render('User/Dashboard');
+        })->name('user.dashboard');
+
+    });
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

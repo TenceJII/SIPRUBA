@@ -15,15 +15,16 @@ import {
 } from "@/Components/ui/sidebar";
 import {
     LayoutDashboard,
-    ClipboardList,
-    Building2,
-    Package,
-    Tags,
-    Users,
-    RotateCcw,
-    FileBarChart,
-    CalendarPlus,
+    Inbox,
+    AlertCircle,
+    CalendarDays,
+    FileSignature,
+    PenTool,
+    ClipboardCheck,
     History,
+    Building2,
+    CalendarPlus,
+    RotateCcw,
     User as UserIcon,
     LogOut,
     ShieldCheck,
@@ -32,13 +33,37 @@ import { PageProps } from "@/types";
 
 export const adminNavigationItems = [
     { name: "Dashboard", to: "/home", icon: LayoutDashboard },
-    { name: "Data Peminjaman", to: "/admin/peminjaman", icon: ClipboardList },
-    { name: "Data Ruangan", to: "/admin/ruangan", icon: Building2 },
-    { name: "Data Inventaris", to: "/admin/inventaris", icon: Package },
-    { name: "Data Kategori", to: "/admin/kategori", icon: Tags },
-    { name: "Data Pengguna", to: "/admin/pengguna", icon: Users },
-    { name: "Pengembalian", to: "/admin/pengembalian", icon: RotateCcw },
-    { name: "Laporan", to: "/admin/laporan", icon: FileBarChart },
+    { name: "Pengajuan Masuk", to: "/admin/pengajuan-masuk", icon: Inbox },
+    {
+        name: "Perlu Perbaikan",
+        to: "/admin/perlu-perbaikan",
+        icon: AlertCircle,
+    },
+    {
+        name: "Jadwal Peminjaman",
+        to: "/admin/jadwal-peminjaman",
+        icon: CalendarDays,
+    },
+    {
+        name: "Surat Disposisi",
+        to: "/admin/surat-disposisi",
+        icon: FileSignature,
+    },
+    {
+        name: "Penandatangan Surat",
+        to: "/admin/penandatangan-surat",
+        icon: PenTool,
+    },
+    {
+        name: "Survei Pengembalian",
+        to: "/admin/survei-pengembalian",
+        icon: ClipboardCheck,
+    },
+    {
+        name: "Riwayat Aktivitas",
+        to: "/admin/riwayat-aktivitas",
+        icon: History,
+    },
 ];
 
 export const userNavigationItems = [
@@ -56,15 +81,20 @@ export function AppSidebar() {
     const user = auth?.user;
     const isAdmin = user?.role === "admin";
 
-    const currentNavigation = isAdmin ? adminNavigationItems : userNavigationItems;
+    const currentNavigation = isAdmin
+        ? adminNavigationItems
+        : userNavigationItems;
 
     return (
         <Sidebar
             collapsible="none"
-            className="sticky top-0 h-screen w-64 shrink-0 border-r bg-white z-30"
+            className="sticky top-0 h-screen w-64 shrink-0 border-r bg-white z-30 hidden lg:block"
         >
             <SidebarHeader className="border-b px-6 py-4">
-                <Link href="/home" className="flex items-center justify-between">
+                <Link
+                    href="/home"
+                    className="flex items-center justify-between"
+                >
                     <span className="text-xl font-bold font-kaisei tracking-wider text-black">
                         SIPRUBA
                     </span>
@@ -88,7 +118,9 @@ export function AppSidebar() {
                                 const Icon = item.icon;
                                 const isActive =
                                     item.to === "/home"
-                                        ? url === "/" || url === "/home" || url === "/dashboard"
+                                        ? url === "/" ||
+                                          url === "/home" ||
+                                          url === "/dashboard"
                                         : url.startsWith(item.to);
                                 return (
                                     <SidebarMenuItem key={item.name}>
@@ -124,21 +156,28 @@ export function AppSidebar() {
                             <UserIcon className="h-4 w-4 text-muted-foreground shrink-0" />
                             <div className="flex flex-col truncate">
                                 <div className="flex items-center gap-1.5">
-                                    <span className="font-medium truncate text-gray-900">{user.name}</span>
+                                    <span className="font-medium truncate text-gray-900">
+                                        {user.name}
+                                    </span>
                                     {isAdmin && (
                                         <span className="rounded bg-gray-100 px-1 py-0.5 text-[9px] font-semibold text-gray-700">
                                             Admin
                                         </span>
                                     )}
                                 </div>
-                                <span className="text-xs text-muted-foreground truncate">{user.email}</span>
+                                <span className="text-xs text-muted-foreground truncate">
+                                    {user.email}
+                                </span>
                             </div>
                         </div>
                         <SidebarSeparator />
                         <SidebarMenu>
                             <SidebarMenuItem>
                                 <SidebarMenuButton asChild>
-                                    <Link href="/profile" className="flex items-center gap-2 text-gray-700 hover:text-black">
+                                    <Link
+                                        href="/profile"
+                                        className="flex items-center gap-2 text-gray-700 hover:text-black"
+                                    >
                                         <UserIcon className="h-4 w-4" />
                                         <span>Profil</span>
                                     </Link>
@@ -163,7 +202,10 @@ export function AppSidebar() {
                     <SidebarMenu>
                         <SidebarMenuItem>
                             <SidebarMenuButton asChild>
-                                <Link href="/login" className="flex items-center gap-2 text-gray-700 hover:text-black">
+                                <Link
+                                    href="/login"
+                                    className="flex items-center gap-2 text-gray-700 hover:text-black"
+                                >
                                     <UserIcon className="h-4 w-4" />
                                     <span>Masuk</span>
                                 </Link>

@@ -25,6 +25,15 @@ class User extends Authenticatable
     ];
 
     /**
+     * The model's default values for attributes.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'role' => 'user',
+    ];
+
+    /**
      * Check if user has admin role.
      */
     public function isAdmin(): bool
